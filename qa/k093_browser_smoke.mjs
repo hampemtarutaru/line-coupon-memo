@@ -41,6 +41,7 @@ try {
     await page.screenshot({path:'qa-results/k093-hamuresu-'+width+'.png',fullPage:false});
     // Isolated synthetic history only. No real user storage is touched.
     assert.equal(await page.locator('.k080-loss-mascot img').count(),0);
+    assert.equal(await page.locator('.k080-win-mascot img').count(),0);
     await page.evaluate(()=>{
       const key=window.K080History.storageKey;
       const data=JSON.parse(localStorage.getItem(key));
@@ -67,6 +68,15 @@ try {
     assert.ok(box && box.width<=120.5 && box.x>=0 && box.x+box.width<=width+1);
     assert.equal(await image.locator('xpath=../..').locator('select').first().inputValue(),'lose');
     await page.screenshot({path:'qa-results/k080-loss-'+width+'.png',fullPage:false});
+    const win=page.locator('.k080-win-mascot img');
+    assert.equal(await win.count(),1,'One win mascot per campaign');
+    await win.scrollIntoViewIfNeeded();
+    await win.evaluate(img=>img.decode());
+    assert.ok(await win.evaluate(img=>img.complete && img.naturalWidth===160));
+    const winBox=await win.boundingBox();
+    assert.ok(winBox && winBox.width<=120.5 && winBox.x>=0 && winBox.x+winBox.width<=width+1);
+    assert.equal(await win.locator('xpath=../..').locator('select').first().inputValue(),'win');
+    await page.screenshot({path:'qa-results/k080-win-'+width+'.png',fullPage:false});
     // Changing the shown loss must move the image to the remaining loss;
     // changing both to unknown removes it, then recording a loss restores it.
     await image.locator('xpath=../..').locator('select').first().selectOption('unknown');
@@ -78,6 +88,14 @@ try {
     await unknown.nth(1).selectOption('lose');
     assert.equal(await image.count(),1);
     assert.equal(await image.locator('xpath=../..').locator('select').first().inputValue(),'lose');
+    // A canceled correction preserves the win; accepting removes it without affecting loss.
+    page.once('dialog', dialog=>dialog.dismiss());
+    await win.locator('xpath=../..').locator('select').first().selectOption('unknown');
+    assert.equal(await win.count(),1);
+    page.once('dialog', dialog=>dialog.accept());
+    await win.locator('xpath=../..').locator('select').first().selectOption('unknown');
+    assert.equal(await win.count(),0);
+    assert.equal(await image.count(),1);
     await ctx.close();
   }
   assert.deepEqual(errors,[],'Uncaught browser errors');
