@@ -88,7 +88,11 @@ try {
     await unknown.nth(1).selectOption('lose');
     assert.equal(await image.count(),1);
     assert.equal(await image.locator('xpath=../..').locator('select').first().inputValue(),'lose');
-    // A result correction removes the win illustration without affecting loss.
+    // A canceled correction preserves the win; accepting removes it without affecting loss.
+    page.once('dialog', dialog=>dialog.dismiss());
+    await win.locator('xpath=../..').locator('select').first().selectOption('unknown');
+    assert.equal(await win.count(),1);
+    page.once('dialog', dialog=>dialog.accept());
     await win.locator('xpath=../..').locator('select').first().selectOption('unknown');
     assert.equal(await win.count(),0);
     assert.equal(await image.count(),1);
