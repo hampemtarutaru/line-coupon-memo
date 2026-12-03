@@ -58,6 +58,7 @@
       const details = e("div", "details");
       const tags = e("div", "badges");
       tags.append(e("span", "tag", "LINE応募"), e("span", "tag", "購入不要"));
+      if(c.infoOnly === true) tags.append(e("span", "tag neutral", "情報掲載のみ"));
       if(c.age20) tags.append(e("span", "tag age", "20歳以上"));
       if(c.membersOnly) tags.append(e("span", "tag neutral", "会員限定"));
       if(history?.attempts) tags.append(e("span", "tag neutral", `応募 ${history.attempts}回`));
@@ -79,8 +80,9 @@
         details.append(message);
       }
       const actions = e("div", "actions");
-      const link = e("a", "apply", "公式ページを見る ↗");
-      link.href = c.officialUrl; link.target = "_blank"; link.rel="noopener noreferrer";
+      const link = c.infoOnly === true ? e("span", "tag neutral", "応募リンク休止中") : e("a", "apply", "公式ページを見る ↗");
+      if(c.infoOnly === true) details.append(e("p", "notes", c.accessNote || "応募リンクは掲載していません。主催者の公式情報をご確認ください。"));
+      else { link.href = c.officialUrl; link.target = "_blank"; link.rel="noopener noreferrer"; }
       // The official campaign URL is not the user-specific winning coupon URL.
       if(history?.pending) link.title = "当選した引換券の表示先とは限りません。実際のクーポンは応募時に案内された画面をご確認ください。";
       const label = e("label", "done");

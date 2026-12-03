@@ -68,7 +68,8 @@
       membersOnly: !!c.membersOnly, age20: !!c.age20,
       startAt: cleanText(c.startAt, 40), deadline: cleanText(c.deadline, 40),
       redeemUntil: cleanText(c.redeemUntil, 40),
-      officialUrl: cleanText(c.officialUrl, 600), entry: cleanText(c.entry, 700)
+      officialUrl: cleanText(c.officialUrl, 600), entry: cleanText(c.entry, 700),
+      ...(c.infoOnly === true ? {infoOnly: true, accessNote: cleanText(c.accessNote, 700)} : {})
     };
   }
   function persist() {
@@ -259,7 +260,9 @@
     dt.append(header);
     const body = el('div',{className:'k080-card-body'});
     body.append(el('p',{className:'k080-muted'},`${c.sponsor} ／ 締切：${c.deadline ? dateJST(new Date(c.deadline)) : '未確認'} ／ 引換期限：${c.redeemUntil ? dateJST(new Date(c.redeemUntil)) : '未確認'}`));
-    if (c.officialUrl && /^https:\/\/[^\s]+$/i.test(c.officialUrl)) {
+    if (c.infoOnly === true) {
+      body.append(el('p',{className:'k080-muted'},c.accessNote || '応募リンクは掲載していません。主催者の公式情報をご確認ください。'));
+    } else if (c.officialUrl && /^https:\/\/[^\s]+$/i.test(c.officialUrl)) {
       body.append(el('a',{href:c.officialUrl,target:'_blank',rel:'noopener noreferrer',className:'k080-official'},'公式ページを開く ↗'));
     }
     const row = el('div',{className:'k080-add'});
