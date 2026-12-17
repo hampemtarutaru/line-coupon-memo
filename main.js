@@ -50,6 +50,10 @@
     const shown = valid.filter(c => !filter.checked || !getDone(c.id) || historyFor(c.id)?.pending);
     count.textContent = `${shown.length}件`;
     empty.hidden = shown.length > 0;
+    const noOpen = !campaigns.some(c => permitted(c) && future(c));
+    document.getElementById("empty-mascot").hidden = !noOpen;
+    document.getElementById("empty-title").textContent = noOpen ? "ただいま掲載中の募集はありません" : "いま表示できる案件はありません";
+    document.getElementById("empty-message").textContent = noOpen ? "新しい情報が届くまで、はむれすとひと休み。応募・当選・引換の記録は下の履歴から確認できます。" : "今日の応募済みチェックや当選記録により、表示対象がなくなっています。";
     if(!campaigns.length){ notice.textContent="掲載候補はまだありません。公式要項を確認できた案件から追加します。"; notice.hidden=false; }
     else { notice.hidden=true; }
     for (const c of shown) {
