@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#f6f8f5">
   <meta name="description" content="購入不要・LINE応募・大量当選の無料引換券だけを、シンプルに確認するための個人用メモ。">
   <title>LINE無料引換メモ</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="campaigns.js?v=20261209-nodogoshi" defer></script>
-  <script src="main.js?v=20261203-infoonly" defer></script>
+  <link rel="stylesheet" href="style.css?v=20261217-empty">
+  <script src="campaigns.js?v=20261217-allfree" defer></script>
+  <script src="main.js?v=20261217-empty" defer></script>
   <script src="k080-history.js?v=20261203-win" defer></script>
 </head>
 <body>
@@ -32,9 +32,9 @@
         <div id="notice" class="notice" hidden></div>
         <div id="campaign-list" class="campaign-list" aria-live="polite"></div>
         <div id="empty" class="empty" hidden>
-          <p class="empty-mark" aria-hidden="true">◎</p>
-          <h3>いま表示できる案件はありません</h3>
-          <p>すべて応募済みか、掲載中の案件が締切を迎えた可能性があります。</p>
+          <img id="empty-mascot" class="empty-mascot" src="assets/hamuresu.webp" width="128" height="128" alt="はむれす" hidden decoding="async">
+          <h3 id="empty-title">いま表示できる案件はありません</h3>
+          <p id="empty-message">すべて応募済みか、掲載中の案件が締切を迎えた可能性があります。</p>
         </div>
       </section>
       <section class="about" aria-labelledby="about-heading">
